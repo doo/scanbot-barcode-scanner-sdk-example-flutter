@@ -1,4 +1,3 @@
-// @Tag("Turn the flashlight on and off")
 import 'package:barcode_scanner/scanbot_barcode_sdk.dart';
 import 'package:flutter/material.dart';
 
@@ -10,8 +9,8 @@ class ScannerWithFlashlight extends StatefulWidget {
 }
 
 class _ScannerWithFlashlightState extends State<ScannerWithFlashlight> {
-  bool _flashAvailable = false;
-  bool _flashEnabled = false;
+  bool flashAvailable = false;
+  bool flashEnabled = false;
 
   @override
   Widget build(BuildContext context) {
@@ -20,26 +19,24 @@ class _ScannerWithFlashlightState extends State<ScannerWithFlashlight> {
         BarcodeScannerCamera(
           configuration: BarcodeCameraConfiguration(
             scannerConfiguration: BarcodeClassicScannerConfiguration(),
-            // The widget provides no getter for the flashlight, so keep the state yourself.
-            flashEnabled: _flashEnabled,
+            flashEnabled: flashEnabled,
           ),
-          // Reports whether a flashlight is available.
           onCameraPreviewStarted: (isFlashAvailable) {
-            setState(() => _flashAvailable = isFlashAvailable);
+            setState(() => flashAvailable = isFlashAvailable);
           },
-          barcodeListener: (barcodeItems) {
+          barcodeListener: (barcodeItems) async {
             // Handle barcode scanning results
             debugPrint(barcodeItems.toString());
           },
         ),
-        if (_flashAvailable)
+        if (flashAvailable)
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
               padding: const EdgeInsets.all(48),
               child: ElevatedButton(
-                onPressed: () => setState(() => _flashEnabled = !_flashEnabled),
-                child: Text(_flashEnabled ? 'Flash off' : 'Flash on'),
+                onPressed: () => setState(() => flashEnabled = !flashEnabled),
+                child: Text(flashEnabled ? 'Flash off' : 'Flash on'),
               ),
             ),
           ),
@@ -47,4 +44,3 @@ class _ScannerWithFlashlightState extends State<ScannerWithFlashlight> {
     );
   }
 }
-// @EndTag("Turn the flashlight on and off")

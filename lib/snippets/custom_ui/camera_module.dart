@@ -1,4 +1,3 @@
-// @Tag("Switch between the front and back camera")
 import 'package:barcode_scanner/scanbot_barcode_sdk.dart';
 import 'package:flutter/material.dart';
 
@@ -11,7 +10,7 @@ class ScannerWithCameraSwitch extends StatefulWidget {
 }
 
 class _ScannerWithCameraSwitchState extends State<ScannerWithCameraSwitch> {
-  CameraModule _cameraModule = CameraModule.BACK;
+  CameraModule cameraModule = CameraModule.BACK;
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +19,10 @@ class _ScannerWithCameraSwitchState extends State<ScannerWithCameraSwitch> {
         BarcodeScannerCamera(
           configuration: BarcodeCameraConfiguration(
             scannerConfiguration: BarcodeClassicScannerConfiguration(),
-            // A new configuration with another camera module switches the camera.
-            cameraModule: _cameraModule,
+            // Another camera module switches the camera
+            cameraModule: cameraModule,
           ),
-          barcodeListener: (barcodeItems) {
+          barcodeListener: (barcodeItems) async {
             // Handle barcode scanning results
             debugPrint(barcodeItems.toString());
           },
@@ -34,7 +33,7 @@ class _ScannerWithCameraSwitchState extends State<ScannerWithCameraSwitch> {
             padding: const EdgeInsets.all(48),
             child: ElevatedButton(
               onPressed: () => setState(() {
-                _cameraModule = _cameraModule == CameraModule.BACK
+                cameraModule = cameraModule == CameraModule.BACK
                     ? CameraModule.FRONT
                     : CameraModule.BACK;
               }),
@@ -46,4 +45,3 @@ class _ScannerWithCameraSwitchState extends State<ScannerWithCameraSwitch> {
     );
   }
 }
-// @EndTag("Switch between the front and back camera")

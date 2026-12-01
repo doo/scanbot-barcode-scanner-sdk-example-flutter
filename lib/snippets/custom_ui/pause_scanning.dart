@@ -1,4 +1,3 @@
-// @Tag("Pause scanning after a result")
 import 'package:barcode_scanner/scanbot_barcode_sdk.dart';
 import 'package:flutter/material.dart';
 
@@ -10,25 +9,24 @@ class PauseAfterScan extends StatefulWidget {
 }
 
 class _PauseAfterScanState extends State<PauseAfterScan> {
-  String? _scannedText;
+  String? scannedText;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         BarcodeScannerCamera(
-          // Builds a new configuration object on each build. The widget sends a configuration
-          // to the camera only when it's a new object, so changing a kept object does nothing.
+          // A new configuration object is needed to change the setting
           configuration: BarcodeCameraConfiguration(
             scannerConfiguration: BarcodeClassicScannerConfiguration(),
-            // The camera preview keeps running. Only the recognition stops.
-            detectionEnabled: _scannedText == null,
+            // The preview keeps running, only the recognition stops
+            detectionEnabled: scannedText == null,
           ),
-          barcodeListener: (barcodeItems) {
-            setState(() => _scannedText = barcodeItems.first.text);
+          barcodeListener: (barcodeItems) async {
+            setState(() => scannedText = barcodeItems.first.text);
           },
         ),
-        if (_scannedText != null)
+        if (scannedText != null)
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
@@ -38,11 +36,10 @@ class _PauseAfterScanState extends State<PauseAfterScan> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Scanned: $_scannedText'),
+                  Text('Scanned: $scannedText'),
                   const SizedBox(height: 12),
                   ElevatedButton(
-                    // Recognition resumes with the next configuration.
-                    onPressed: () => setState(() => _scannedText = null),
+                    onPressed: () => setState(() => scannedText = null),
                     child: const Text('Scan next'),
                   ),
                 ],
@@ -53,4 +50,3 @@ class _PauseAfterScanState extends State<PauseAfterScan> {
     );
   }
 }
-// @EndTag("Pause scanning after a result")

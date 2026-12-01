@@ -1,6 +1,5 @@
-// @Tag("Switch the viewfinder shape with the barcode type")
 import 'package:barcode_scanner/scanbot_barcode_sdk.dart';
-// The SDK provides its own AspectRatio class, so hide the Flutter widget with the same name.
+// The SDK has its own AspectRatio, so hide the one from Flutter.
 import 'package:flutter/material.dart' hide AspectRatio;
 
 class ViewfinderForBarcodeType extends StatefulWidget {
@@ -12,27 +11,27 @@ class ViewfinderForBarcodeType extends StatefulWidget {
 }
 
 class _ViewfinderForBarcodeTypeState extends State<ViewfinderForBarcodeType> {
-  bool _scansTwoD = false;
+  bool scansTwoD = false;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         BarcodeScannerCamera(
-          // A new configuration object on each build sends the new shape to the camera.
+          // A new configuration object sends the new shape to the camera
           configuration: BarcodeCameraConfiguration(
             scannerConfiguration: BarcodeClassicScannerConfiguration(),
             finder: FinderConfiguration(
               decoration: BoxDecoration(
                 border: Border.all(width: 2, color: Colors.white),
               ),
-              // Wide and flat for 1D barcodes, square for 2D codes.
-              finderAspectRatio: _scansTwoD
+              // Wide and flat for 1D barcodes, square for 2D codes
+              finderAspectRatio: scansTwoD
                   ? AspectRatio(width: 1, height: 1)
                   : AspectRatio(width: 3, height: 1),
             ),
           ),
-          barcodeListener: (barcodeItems) {
+          barcodeListener: (barcodeItems) async {
             // Handle barcode scanning results
             debugPrint(barcodeItems.toString());
           },
@@ -42,8 +41,8 @@ class _ViewfinderForBarcodeTypeState extends State<ViewfinderForBarcodeType> {
           child: Padding(
             padding: const EdgeInsets.all(48),
             child: ElevatedButton(
-              onPressed: () => setState(() => _scansTwoD = !_scansTwoD),
-              child: Text(_scansTwoD ? 'Scan 1D barcodes' : 'Scan 2D codes'),
+              onPressed: () => setState(() => scansTwoD = !scansTwoD),
+              child: Text(scansTwoD ? 'Scan 1D barcodes' : 'Scan 2D codes'),
             ),
           ),
         ),
@@ -51,4 +50,3 @@ class _ViewfinderForBarcodeTypeState extends State<ViewfinderForBarcodeType> {
     );
   }
 }
-// @EndTag("Switch the viewfinder shape with the barcode type")

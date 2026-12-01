@@ -1,4 +1,3 @@
-// @Tag("Add a button over the camera view")
 import 'package:barcode_scanner/scanbot_barcode_sdk.dart';
 import 'package:flutter/material.dart';
 
@@ -7,15 +6,14 @@ class ScannerWithCloseButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A Stack draws its children in order. The button comes after the scanner,
-    // so it lies on top of the camera view and receives the taps.
+    // A Stack draws its children in order, so the button lies on top
     return Stack(
       children: [
         BarcodeScannerCamera(
           configuration: BarcodeCameraConfiguration(
             scannerConfiguration: BarcodeClassicScannerConfiguration(),
           ),
-          barcodeListener: (barcodeItems) {
+          barcodeListener: (barcodeItems) async {
             // Handle barcode scanning results
             debugPrint(barcodeItems.toString());
           },
@@ -36,4 +34,3 @@ class ScannerWithCloseButton extends StatelessWidget {
     );
   }
 }
-// @EndTag("Add a button over the camera view")
