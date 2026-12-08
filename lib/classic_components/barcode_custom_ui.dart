@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:barcode_scanner/scanbot_barcode_sdk.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:permission_handler/permission_handler.dart';
 

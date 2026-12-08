@@ -1,3 +1,5 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:barcode_scanner/scanbot_barcode_sdk.dart';
 
 void saveImage(ImageRef imageRef, String destinationPath) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:barcode_scanner/scanbot_barcode_sdk.dart';
 import 'package:scanbot_barcode_sdk_example/utility/utils.dart';
 
