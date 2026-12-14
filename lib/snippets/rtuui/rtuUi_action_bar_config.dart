@@ -6,16 +6,16 @@ BarcodeScannerScreenConfiguration rtuUiActionBarConfiguration() {
 
   // Configure the action bar.
 
-  // Hide/unhide the flash button.
-  config.actionBar.flashButton.visible = true;
+  // Hide/unhide the torch button.
+  config.actionBar.torchButton.visible = true;
 
-  // Configure the inactive state of the flash button.
-  config.actionBar.flashButton.backgroundColor = ScanbotColor('#0000007A');
-  config.actionBar.flashButton.foregroundColor = ScanbotColor('#FFFFFF');
+  // Configure the inactive state of the torch button.
+  config.actionBar.torchButton.backgroundColor = ScanbotColor('#0000007A');
+  config.actionBar.torchButton.foregroundColor = ScanbotColor('#FFFFFF');
 
-  // Configure the active state of the flash button.
-  config.actionBar.flashButton.activeBackgroundColor = ScanbotColor('#FFCE5C');
-  config.actionBar.flashButton.activeForegroundColor = ScanbotColor('#000000');
+  // Configure the active state of the torch button.
+  config.actionBar.torchButton.activeBackgroundColor = ScanbotColor('#FFCE5C');
+  config.actionBar.torchButton.activeForegroundColor = ScanbotColor('#000000');
 
   // Hide/unhide the zoom button.
   config.actionBar.zoomButton.visible = true;
