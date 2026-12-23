@@ -29,10 +29,10 @@ packages:
     dependency: "direct main"
     description:
       name: barcode_scanner
-      sha256: "8eef178445f81eebb6fb7045d6d6c1c619b7f343bd60602c4510cb815f717f93"
+      sha256: "88ead93ebb39d974795d215cbcd0c214b55283b39105f3077e4d0308745f2caf"
       url: "https://pub.dev"
     source: hosted
-    version: "11.0.0-beta01"
+    version: "11.0.0-rc.1"
   characters:
     dependency: transitive
     description:
